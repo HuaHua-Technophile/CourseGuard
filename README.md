@@ -14,7 +14,7 @@
 
 ## 界面预览
 
-这三张图来自[原 README](https://github.com/HuaHua-Technophile/CourseGuard/blob/6ea48e334491a5dabcbb0b587fdaa59f324962b7/README.md)，依次为周课表、课表设置和上课时段。图中的课程、教师和地点来自源码内置的测试数据。点击缩略图可查看原尺寸。
+这三张图来自[原 README](https://github.com/HuaHua-Technophile/CourseGuard/blob/6ea48e334491a5dabcbb0b587fdaa59f324962b7/README.md)，依次为周课表、课表设置和上课时段。周课表里的课程、教师和地点来自源码内置的测试数据。点击缩略图可查看原尺寸。
 
 <p>
   <a href="docs/showcase/timetable.webp"><img width="180" src="docs/showcase/timetable.webp" alt="按星期分列的本地测试周课表"></a>
@@ -26,10 +26,14 @@
 
 1. 安装[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。登录有权限的微信小程序开发账号，准备自己的 AppID 和测试用的微信云开发环境。
 2. 克隆仓库，在开发者工具中导入仓库根目录，选择自己的 AppID。原生小程序源码在 `miniprogram/`，当前 `package.json` 没有 npm 依赖项。
-3. 在你的云开发环境中创建 `Curriculum` 集合。测试时让访问权限限于相应的测试用户和他们自己的记录。若要显式指定环境，在本地的 [`miniprogram/app.js`](miniprogram/app.js) 中为 `wx.cloud.init` 设置自己的 `env`，再编译。
-4. 在小程序中打开「切换课表」，用「添加新课表」创建测试课表，然后回到首页调整排课。`Curriculum` 由小程序客户端直接读写，这份仓库未包含需要另行部署的云函数源码。
+3. 在你的云开发环境中创建 `Curriculum` 集合。用测试环境的数据库权限把读写限制在当前用户自己的记录内。课表列表从小程序端直接读取，隔离记录靠云端权限。在本地的 [`miniprogram/app.js`](miniprogram/app.js) 中为 `wx.cloud.init` 指定测试环境的 `env`，再编译。
+4. 在小程序中打开「切换课表」，用「添加新课表」创建测试课表。创建成功后会返回首页，可以放入一节测试课程。`Curriculum` 由小程序客户端直接读写，这份仓库未包含需要另行部署的云函数源码。
 
-云查询失败或没有返回对应课表时，首页会尝试显示源码内置的测试课表。可以据此查看界面，测试编辑、保存和切换时仍需配置云数据库。上面的项目介绍是静态网页，小程序通过微信开发者工具调试。
+### 确认一节课有没有存下来
+
+保存一节测试课程后，重新启动小程序，再从「切换课表」选回刚才的课表，检查那节课是否还在。重新启动后，首页可能先显示内置示例，之前选中的课表需要手动切回。若选中后仍显示示例，再检查云环境、集合名和读写权限。
+
+排课、节次和起止时间保存在云端的课表记录里。周末、教师和地点的显示开关保存在当前设备，换设备后可以重新设置。介绍页可以直接看示例截图，课表读写要在微信开发者工具中测试。
 
 ## 源码导航
 
@@ -37,3 +41,4 @@
 - [`miniprogram/pages/changeCurriculum/`](miniprogram/pages/changeCurriculum/) 管理和切换课表。
 - [`miniprogram/pages/timeSetting/`](miniprogram/pages/timeSetting/) 设置各节课的起止时间。
 - [`miniprogram/pages/classSetting/`](miniprogram/pages/classSetting/) 设置课时数量与显示选项。
+- [`miniprogram/components/AdditionalSettings/`](miniprogram/components/AdditionalSettings/) 读取和保存设备上的显示开关。
