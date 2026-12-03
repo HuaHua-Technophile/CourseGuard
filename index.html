@@ -74,8 +74,8 @@
       <div class="wrap settings-grid">
         <div class="settings-copy">
           <p class="eyebrow">课表设置</p>
-          <h2 id="settings-title">按学校自己的作息来</h2>
-          <p>先设置上午、下午和晚上分别有几节课，再到「上课时段」补每节的起止时间。周末有没有课，教师和地点要不要显示，也可以逐项调整。</p>
+            <h2 id="settings-title">按学校的作息来</h2>
+          <p>先设置上午、下午和晚上分别有几节课，再到「上课时段」补每节的起止时间。周末、教师和地点要不要显示，也可以逐项调整。这几个显示开关保存在当前设备。</p>
           <p class="aside-note">换学期时，可以新建课表，按需切回之前的表。</p>
         </div>
         <div class="settings-gallery">
@@ -109,7 +109,11 @@
         <div class="questions">
           <details>
             <summary>为什么会显示「本地测试课表」？</summary>
-            <p>云查询失败或没有找到课表时，当前源码会显示内置测试数据。要测试新建、编辑等操作，需要配置可读写的自有云环境。</p>
+            <p>刚打开还没选课表，或者云查询失败时，首页可能先显示内置示例。已有课表时，先在「切换课表」里选回自己的表。选中后仍是示例，再检查测试云环境。</p>
+          </details>
+          <details>
+            <summary>怎么确认测试课表已经保存？</summary>
+            <p>在「切换课表」里新建一张测试表，放入一节课并保存。重新打开小程序，从「切换课表」选回同一张表，看看那节课是否还在。</p>
           </details>
           <details>
             <summary>云环境里需要准备什么？</summary>
