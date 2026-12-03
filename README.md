@@ -1,82 +1,39 @@
-<h1 align="center">「 课镖客 (CourseGuard) 」</h1>
+# 课镖客 · CourseGuard
 
-<p align="center">
-  <img src="https://imglink.win/image/2025/06/20/GhUxF.webp" width="150" />
+[![课镖客 CourseGuard，微信课程表](docs/showcase/courseguard-banner.webp)](https://huahua-technophile.github.io/CourseGuard/)
+
+课镖客是一款微信课程表小程序。打开首页就能看一周的课程，也能按自己的作息设置每节课的时间。课太多时，可以把教师、教室和周末先藏起来。遇到两套排课，换一张课表就好。
+
+[看项目介绍和界面预览](https://huahua-technophile.github.io/CourseGuard/) · [在本机调试](#在本机调试)
+
+## 课表怎么用
+
+- **看一周的课**。首页按星期和课段排列课程，在「课表设置」中可以单独显示周六和周日，也可以选择是否显示教师和教室。
+- **调整排课**。从「选课编辑」进入课表编辑，勾选课时后可编辑或删除。在「上课时段」里可以为上午、下午和晚上的各节课设置起止时间。
+- **留几张课表**。在「切换课表」中可以新建、选用或删除课表。课表保存在你为小程序配置的微信云数据库中。
+
+## 界面预览
+
+这三张图来自[原 README](https://github.com/HuaHua-Technophile/CourseGuard/blob/6ea48e334491a5dabcbb0b587fdaa59f324962b7/README.md)，依次为周课表、课表设置和上课时段。图中的课程、教师和地点来自源码内置的测试数据。点击缩略图可查看原尺寸。
+
+<p>
+  <a href="docs/showcase/timetable.webp"><img width="180" src="docs/showcase/timetable.webp" alt="按星期分列的本地测试周课表"></a>
+  <a href="docs/showcase/display-settings.webp"><img width="180" src="docs/showcase/display-settings.webp" alt="周末、教师和地点显示选项"></a>
+  <a href="docs/showcase/class-times.webp"><img width="180" src="docs/showcase/class-times.webp" alt="上午、下午和晚上各节课的时间设置"></a>
 </p>
 
-<h4 align="center">为您的课程保驾护航</h4>
+## 在本机调试
 
-<p align="center">
-    <a href="https://github.com/HuaHua-Technophile/CourseGuard"><img src="https://img.shields.io/badge/platform-微信小程序-green?style=flat" alt="platform"></a>
-    <a href="https://github.com/HuaHua-Technophile/CourseGuard"><img src="https://img.shields.io/github/repo-size/HuaHua-Technophile/CourseGuard?style=flat" alt="repo size"></a>
-    <a href="https://github.com/HuaHua-Technophile/CourseGuard/stargazers"><img src="https://img.shields.io/github/stars/HuaHua-Technophile/CourseGuard?style=flat" alt="stars"></a>
-    <a href="https://github.com/HuaHua-Technophile/CourseGuard/network/members"><img src="https://img.shields.io/github/forks/HuaHua-Technophile/CourseGuard?style=flat" alt="forks"></a>
-</p>
+1. 安装[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。登录有权限的微信小程序开发账号，准备自己的 AppID 和测试用的微信云开发环境。
+2. 克隆仓库，在开发者工具中导入仓库根目录，选择自己的 AppID。原生小程序源码在 `miniprogram/`，当前 `package.json` 没有 npm 依赖项。
+3. 在你的云开发环境中创建 `Curriculum` 集合。测试时让访问权限限于相应的测试用户和他们自己的记录。若要显式指定环境，在本地的 [`miniprogram/app.js`](miniprogram/app.js) 中为 `wx.cloud.init` 设置自己的 `env`，再编译。
+4. 在小程序中打开「切换课表」，用「添加新课表」创建测试课表，然后回到首页调整排课。`Curriculum` 由小程序客户端直接读写，这份仓库未包含需要另行部署的云函数源码。
 
-# 📝 简介
+云查询失败或没有返回对应课表时，首页会尝试显示源码内置的测试课表。可以据此查看界面，测试编辑、保存和切换时仍需配置云数据库。上面的项目介绍是静态网页，小程序通过微信开发者工具调试。
 
-**课镖客 (CourseGuard)** 是一款简洁、美观、无广告的微信小程序课程表应用。我们致力于提供纯粹的课程管理体验，让您摆脱冗余功能的困扰，专注于学习本身。通过高度的自定义选项，您可以打造出独一无二的专属课程表。
+## 源码导航
 
-# ✨ 主要特性
-
-- **🚀 高效管理**: 轻松增、删、改、查课程，支持自定义课时与多课表切换。
-- **🎨 高度个性化**: 自由定制主题、颜色、背景，打造您的专属课程表风格。
-- **💡 简洁无扰**: 界面清爽，无广告干扰，专注于核心功能，提升用户体验。
-- **☁️ 云端同步**: 基于微信云开发，课程数据安全同步，多设备无缝访问。
-- **📱 跨平台**: 微信小程序，无需安装，覆盖 iOS 与 Android 等主流平台。
-
-# 🛠️ 技术栈
-
-- **核心**: 微信小程序原生开发
-- **后端**: 微信云开发 (云数据库、云函数)
-- **UI 框架**: Bootstrap 5.3 (定制版)
-
-# 📁 项目结构
-
-```
-CourseGuard/
-├── miniprogram/      # 微信小程序源码
-│   ├── components/   # 可复用的UI组件
-│   ├── pages/        # 各个功能页面
-│   ├── app.js        # 小程序逻辑入口
-│   ├── app.json      # 小程序公共配置
-│   └── app.wxss      # 小程序公共样式表
-├── package.json      # 项目依赖配置文件
-└── README.md         # 就是你现在看到的文件 :)
-```
-
-# 📦 安装与运行
-
-1.  **环境准备**: 确保您的电脑已安装 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。
-2.  **克隆项目**: 在您选择的文件夹中打开终端，执行以下命令：
-    ```bash
-    git clone https://github.com/HuaHua-Technophile/CourseGuard.git
-    ```
-3.  **进入目录**:
-    ```bash
-    cd CourseGuard
-    ```
-4.  **安装依赖**:
-    ```bash
-    npm install
-    ```
-5.  **导入项目**:
-    - 打开 `微信开发者工具`。
-    - 选择 `导入项目`，目录指向本地的 `CourseGuard` 文件夹。
-    - 填写您的 `AppID` (如需使用云开发功能)。
-    - 点击 `导入` 即可开始预览和调试。
-
-# 🖼️ 效果预览
-
-<table align="center">
-  <tr>
-    <td><img src="https://imglink.win/image/2025/06/20/GhGu1.webp" ></td>
-    <td><img src="https://imglink.win/image/2025/06/20/Ghc4i.webp" ></td>
-    <td><img src="https://imglink.win/image/2025/06/20/Gh2X7.webp" ></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/06/20/Ghxmn.webp" ></td>
-    <td><img src="https://imglink.win/image/2025/06/20/GhtWQ.webp" ></td>
-    <td>&nbsp;</td>
-  </tr>
-</table>
+- [`miniprogram/pages/index/`](miniprogram/pages/index/) 绘制周课表与编辑操作。
+- [`miniprogram/pages/changeCurriculum/`](miniprogram/pages/changeCurriculum/) 管理和切换课表。
+- [`miniprogram/pages/timeSetting/`](miniprogram/pages/timeSetting/) 设置各节课的起止时间。
+- [`miniprogram/pages/classSetting/`](miniprogram/pages/classSetting/) 设置课时数量与显示选项。
