@@ -3,66 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>课镖客 · CourseGuard</title>
-  <meta name="description" content="课镖客是一款微信课程表小程序，支持管理课程、切换课表、自定义外观和微信云同步。">
+  <title>课镖客 CourseGuard · 微信小程序课程表</title>
+  <meta name="description" content="课镖客是一个微信小程序课程表项目。按周查看课程、教师和教室，按学校作息设置节次，并在不同课表之间切换。">
+  <meta name="theme-color" content="#f7f1fb">
   <link rel="canonical" href="https://huahua-technophile.github.io/CourseGuard/">
+  <link rel="icon" type="image/webp" href="assets/courseguard-logo.webp">
+  <link rel="stylesheet" href="style.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="课镖客 · CourseGuard">
-  <meta property="og:description" content="课镖客是一款微信课程表小程序，支持管理课程、切换课表、自定义外观和微信云同步。">
-  <meta property="og:url" content="https://huahua-technophile.github.io/CourseGuard/">
   <meta property="og:locale" content="zh_CN">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="课镖客 · CourseGuard">
-  <meta name="twitter:description" content="课镖客是一款微信课程表小程序，支持管理课程、切换课表、自定义外观和微信云同步。">
-  <style>
-    :root { --accent: #075e59; --tint: #e1f2ee; --surface: #f5fbf9; }
-    :root { color-scheme: light; font-family: system-ui, 'Microsoft YaHei', sans-serif; line-height: 1.65; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--surface); color: #191b26; }
-a { color: var(--accent); text-underline-offset: .2em; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.skip { position: absolute; top: .6rem; left: .6rem; padding: .65rem; background: white; transform: translateY(-150%); }
-.skip:focus { transform: none; }
-.shell { width: min(64rem, calc(100% - 2.5rem)); margin-inline: auto; }
-.top { padding: 1rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; font-size: .91rem; }
-.top a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.category { margin: 0; color: var(--accent); font-weight: 700; }
-.hero { background: var(--tint); border-radius: clamp(1rem, 3vw, 2.4rem); border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent); padding: clamp(1.4rem, 6.5vw, 5rem); }
-h1 { margin: 0; color: #191b26; font-size: clamp(2.2rem, 7vw, 4.75rem); line-height: 1.13; letter-spacing: -.04em; overflow-wrap: anywhere; }
-.lede { max-width: 39em; margin: 1.15rem 0 0; font-size: clamp(1rem, 2vw, 1.25rem); }
-.actions { display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; margin-top: 1.5rem; }
-.actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.button { padding: .48rem .94rem; background: var(--accent); color: white; border-radius: .55rem; font-weight: 650; text-decoration: none; }
-.button:hover { text-decoration: underline; }
-.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0; }
-article { background: white; border: 1px solid #dde0e7; border-radius: 1rem; padding: clamp(1rem, 2.7vw, 1.75rem); }
-h2 { font-size: 1.17rem; margin: 0 0 .4rem; line-height: 1.45; }
-article p { margin: 0; color: #3c4150; }
-footer { color: #454a58; padding: .6rem 0 2rem; font-size: .92rem; }
-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: .8rem; }
-@media (max-width: 40rem) { .details { grid-template-columns: 1fr; } }
-  </style>
+  <meta property="og:url" content="https://huahua-technophile.github.io/CourseGuard/">
+  <meta property="og:title" content="课镖客 CourseGuard · 这一周，上什么课？">
+  <meta property="og:description" content="一张能按学校作息调整的微信小程序课表。看看周视图、节次设置和原始界面。">
+  <meta property="og:image" content="https://huahua-technophile.github.io/CourseGuard/assets/courseguard-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="课镖客标识与一张粉紫渐变的周课表原始截图">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a class="skip" href="#content">跳到项目介绍</a>
-  <header class="shell top">
-    <p class="category">微信课程表小程序</p>
-    <a href="https://github.com/HuaHua-Technophile/CourseGuard">GitHub 仓库</a>
-  </header>
-  <main class="shell" id="content" tabindex="-1">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title">课镖客 · CourseGuard</h1>
-      <p class="lede">课镖客是一款微信课程表小程序，支持管理课程、切换课表、自定义外观和微信云同步。</p>
-      <nav class="actions" aria-label="项目链接">
-        <a class="button" href="https://github.com/HuaHua-Technophile/CourseGuard/blob/main/README.md">查看 README</a>
-        
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header class="masthead" id="top">
+    <div class="wrap head-row">
+      <a class="brand" href="#top"><img src="assets/courseguard-logo.webp" width="36" height="36" alt="">课镖客</a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#timetable">周课表</a>
+        <a href="#settings">设置</a>
+        <a href="#source">本地预览</a>
       </nav>
+      <a class="github" href="https://github.com/HuaHua-Technophile/CourseGuard">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero" id="timetable" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="eyebrow">COURSEGUARD <span></span> 微信小程序</p>
+          <h1 id="hero-title">这一周，<br>上什么课？</h1>
+          <p class="lead">把课程、教师和教室放进一张周课表。照学校的作息设定节次，新学期再建一张，旧表随时可以切回去。</p>
+          <p class="actions">
+            <a class="primary" href="#settings">看看课表设置 <span aria-hidden="true">↓</span></a>
+            <a class="secondary" href="https://github.com/HuaHua-Technophile/CourseGuard">查看源码 <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+        <figure class="weekly">
+          <div class="board">
+            <div class="paper" aria-hidden="true"></div>
+            <a href="assets/timetable.webp" class="hero-image" aria-label="打开原图：本地测试周课表">
+              <img src="assets/timetable.webp" width="798" height="1731" fetchpriority="high" alt="课镖客本地测试周课表，横向按星期分列，纵向按上午、下午、晚上分段">
+            </a>
+          </div>
+          <figcaption>原始界面截图（内置测试课表）。点击可查看原图。</figcaption>
+        </figure>
+      </div>
     </section>
-    <section class="details" aria-label="项目详情">
-      <article><h2>按学期组织课程</h2><p>新增、编辑和查询课程，设置课时，并在多张课表之间切换。</p></article>
-      <article><h2>自定义课表外观</h2><p>调整主题、颜色和背景。同步功能基于微信云开发，开发环境按仓库文档配置。</p></article>
+
+    <section class="week-notes wrap" aria-labelledby="week-title">
+      <div>
+        <h2 id="week-title">进课表，就能看一整周</h2>
+        <p>横向按星期查看，纵向分上午、下午和晚上。进入编辑后可以调整课程和节次，也可以删除选中的课程。</p>
+      </div>
+      <div class="week-line">
+        <p><strong>课程</strong><span>先看今天要上什么</span></p>
+        <p><strong>教师与教室</strong><span>需要时一起显示</span></p>
+        <p><strong>多张课表</strong><span>为不同学期各留一张</span></p>
+      </div>
+    </section>
+
+    <section class="settings" id="settings" aria-labelledby="settings-title">
+      <div class="wrap settings-grid">
+        <div class="settings-copy">
+          <p class="eyebrow">课表设置</p>
+          <h2 id="settings-title">按学校自己的作息来</h2>
+          <p>先设置上午、下午和晚上分别有几节课，再到「上课时段」补每节的起止时间。周末有没有课，教师和地点要不要显示，也可以逐项调整。</p>
+          <p class="aside-note">换学期时，可以新建课表，按需切回之前的表。</p>
+        </div>
+        <div class="settings-gallery">
+          <figure>
+            <a href="assets/display-settings.webp" aria-label="打开原图：课表设置">
+              <img src="assets/display-settings.webp" width="800" height="1735" loading="lazy" alt="课表设置页，含上午、下午、晚上课时数，以及教师、地点和周末显示选项">
+            </a>
+            <figcaption><strong>课表设置</strong><span>决定哪些信息出现在周视图</span></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/class-times.webp" aria-label="打开原图：上课时段">
+              <img src="assets/class-times.webp" width="800" height="1735" loading="lazy" alt="上课时段设置页，按上午、下午、晚上分组；尚未填写具体时间">
+            </a>
+            <figcaption><strong>上课时段</strong><span>分别填写每节课的起止时间</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="source" id="source" aria-labelledby="source-title">
+      <div class="wrap source-grid">
+        <div>
+          <p class="eyebrow">本地预览</p>
+          <h2 id="source-title">用微信开发者工具打开</h2>
+          <p class="source-lead">这是项目介绍页。运行课表请把仓库导入微信开发者工具。测试读写时，使用你自己的小程序 AppID 和云开发环境。</p>
+          <p class="actions">
+            <a class="primary" href="https://github.com/HuaHua-Technophile/CourseGuard/blob/main/README.md#在本机调试">查看运行说明 <span aria-hidden="true">↗</span></a>
+            <a class="secondary" href="https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html">微信开发者工具 <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>为什么会显示「本地测试课表」？</summary>
+            <p>云查询失败或没有找到课表时，当前源码会显示内置测试数据。要测试新建、编辑等操作，需要配置可读写的自有云环境。</p>
+          </details>
+          <details>
+            <summary>云环境里需要准备什么？</summary>
+            <p>项目从小程序端读写 <code>Curriculum</code> 集合。开发时先创建集合，设置读写权限，只让用户操作自己的数据，再检查源码中实际使用的云环境配置。</p>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="shell"><p>使用微信开发者工具导入，安装与云开发配置见 README。</p></footer>
+
+  <footer class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/courseguard-logo.webp" width="28" height="28" alt="">课镖客</a>
+    <p>界面图选自项目原 README。周课表使用内置测试数据。</p>
+    <a href="https://github.com/HuaHua-Technophile/CourseGuard">项目仓库 <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
