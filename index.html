@@ -2,13 +2,42 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (() => {
+      const key = 'appearance:' + location.pathname.replace(/index[.]html$/, '');
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      let mode;
+      try { mode = localStorage.getItem(key); } catch {}
+      if (!['light', 'dark'].includes(mode)) mode = 'auto';
+      function apply() {
+        const dark = mode === 'auto' ? media.matches : mode === 'dark';
+        document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name=color-scheme]').content = dark ? 'dark' : 'only light';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#151719' : '#ffffff';
+      }
+      apply();
+      media.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        const select = document.getElementById('appearance');
+        select.value = mode;
+        select.hidden = false;
+        select.addEventListener('change', () => {
+          mode = select.value;
+          try { localStorage.setItem(key, mode); } catch {}
+          apply();
+        });
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>课镖客 CourseGuard · 微信小程序课程表</title>
   <meta name="description" content="课镖客是一个微信小程序课程表项目。按周查看课程、教师和教室，按学校作息设置节次，并在不同课表之间切换。">
-  <meta name="theme-color" content="#f7f1fb">
   <link rel="canonical" href="https://huahua-technophile.github.io/CourseGuard/">
   <link rel="icon" type="image/webp" href="assets/courseguard-logo.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=scheme1">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://huahua-technophile.github.io/CourseGuard/">
@@ -29,6 +58,7 @@
         <a href="#timetable">周课表</a>
         <a href="#settings">设置</a>
         <a href="#source">本地预览</a>
+        <select hidden id="appearance" aria-label="配色"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
       </nav>
       <a class="github" href="https://github.com/HuaHua-Technophile/CourseGuard">GitHub <span aria-hidden="true">↗</span></a>
     </div>
