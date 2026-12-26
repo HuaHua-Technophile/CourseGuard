@@ -1,4 +1,4 @@
-[![课镖客 CourseGuard，微信课程表](docs/showcase/courseguard-banner.webp)](https://huahua-technophile.github.io/CourseGuard/)
+[![课镖客 CourseGuard，微信课程表](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/courseguard-banner.webp)](https://huahua-technophile.github.io/CourseGuard/)
 
 <h1 align="center"><a name="课镖客--courseguard"></a><a name="️-课镖客--courseguard"></a>🗓️ 课镖客 · CourseGuard</h1>
 
