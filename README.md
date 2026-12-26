@@ -1,8 +1,15 @@
-<a name="课镖客--courseguard"></a>
-
-# 🗓️ 课镖客 · CourseGuard
-
 [![课镖客 CourseGuard，微信课程表](docs/showcase/courseguard-banner.webp)](https://huahua-technophile.github.io/CourseGuard/)
+
+<h1 align="center"><a name="课镖客--courseguard"></a><a name="️-课镖客--courseguard"></a>🗓️ 课镖客 · CourseGuard</h1>
+
+<div align="center">
+  <a href="#guide-3"><img alt="微信小程序" src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F-6252ac?style=flat-square"></a>
+  <a href="#guide-1"><img alt="周课表" src="https://img.shields.io/badge/%E5%91%A8%E8%AF%BE%E8%A1%A8-087c90?style=flat-square"></a>
+  <a href="#guide-2"><img alt="上课时段" src="https://img.shields.io/badge/%E4%B8%8A%E8%AF%BE%E6%97%B6%E6%AE%B5-7250bd?style=flat-square"></a>
+</div>
+
+<table>
+<tr><td>
 
 课镖客是一款微信课程表小程序。打开首页就能看一周的课程，也能按自己的作息设置每节课的时间。课太多时，可以把教师、教室和周末先藏起来。遇到两套排课，换一张课表就好。
 
@@ -11,7 +18,12 @@
   <a href="#在本机调试">本机调试</a> · <a href="https://huahua-technophile.github.io/CourseGuard/">项目网站</a>
 </p>
 
+</td></tr>
+</table>
+
 <a name="界面预览"></a>
+
+<a name="guide-1"></a>
 
 ## 📱 界面预览
 
@@ -23,6 +35,8 @@
 
 <a name="课表怎么用"></a>
 
+<a name="guide-2"></a>
+
 ## ✏️ 课表怎么用
 
 「选课编辑」负责改课程。「上课时段」负责改铃点。「课表设置」决定首页显示哪些信息。
@@ -32,6 +46,8 @@
 - **留几张课表**。在「切换课表」中可以新建、选用或删除课表。课表保存在你为小程序配置的微信云数据库中。
 
 <a name="在本机调试"></a>
+
+<a name="guide-3"></a>
 
 ## 🛠️ 在本机调试
 
