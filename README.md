@@ -1,4 +1,8 @@
+<div align="center">
+
 [![课镖客 CourseGuard，微信课程表](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/courseguard-banner.webp)](https://huahua-technophile.github.io/CourseGuard/)
+
+</div>
 
 <h1 align="center"><a name="课镖客--courseguard"></a><a name="️-课镖客--courseguard"></a>🗓️ 课镖客 · CourseGuard</h1>
 
@@ -8,18 +12,16 @@
   <a href="#guide-2"><img alt="上课时段" src="https://img.shields.io/badge/%E4%B8%8A%E8%AF%BE%E6%97%B6%E6%AE%B5-7250bd?style=flat-square"></a>
 </div>
 
-<table>
-<tr><td>
+<div align="center">
 
 课镖客是一款微信课程表小程序。打开首页就能看一周的课程，也能按自己的作息设置每节课的时间。课太多时，可以把教师、教室和周末先藏起来。遇到两套排课，换一张课表就好。
+
+</div>
 
 <p align="center">
   <a href="#界面预览"><strong>看三张界面</strong></a> · <a href="#拿一张测试课表核对行为">亲手排一节</a><br>
   <a href="#在本机调试">本机调试</a> · <a href="https://huahua-technophile.github.io/CourseGuard/">项目网站</a>
 </p>
-
-</td></tr>
-</table>
 
 <a name="界面预览"></a>
 
@@ -29,9 +31,17 @@
 
 这三张图来自[原 README](https://github.com/HuaHua-Technophile/CourseGuard/blob/6ea48e334491a5dabcbb0b587fdaa59f324962b7/README.md)，依次为周课表、课表设置和上课时段。周课表里的课程、教师和地点来自源码内置的测试数据。点击缩略图可查看原尺寸。
 
-[![从左到右是每周课表、周末和教师地点的显示选项，以及上午下午晚间的起止时间，每张都来自原始界面截图。](docs/showcase/timetable-in-three-views.jpg)](docs/showcase/timetable-in-three-views.jpg)
+<div align="center">
 
-查看原尺寸：[周课表](docs/showcase/timetable.webp) · [课表设置](docs/showcase/display-settings.webp) · [上课时段](docs/showcase/class-times.webp)
+[![从左到右是每周课表、周末和教师地点的显示选项，以及上午下午晚间的起止时间，每张都来自原始界面截图。](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/timetable-in-three-views.jpg)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/timetable-in-three-views.jpg)
+
+</div>
+
+<div align="center">
+
+查看原尺寸：[周课表](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/timetable.webp) · [课表设置](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/display-settings.webp) · [上课时段](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/CourseGuard@main/docs/showcase/class-times.webp)
+
+</div>
 
 <a name="课表怎么用"></a>
 
